@@ -203,3 +203,13 @@ Let us say you just finished a feature, without a pull request you would just pu
 In some cases this may be ok but most of the time you want to review your code before you push it.
 A fork is your own personal copy of a git repo
 
+# How to fix issue where untrack files and omcsdev_env.txt show up as need to be staged while avoiding adding them to .gitignore
+
+# Step 1: Tell git to assume the file is not changed
+`git update-index --skip-worktree omcsdev_env.txt`
+
+Step 2: Tell git to ignore untracked files
+`echo "tools/omcsCommonScripts.py" >> .git/info/exclude`
+`echo "tools/stageOmcsRelease.py" >> .git/info/exclude`
+
+Now when you stage your files and push them, these unwanted file/changes will be pushed
